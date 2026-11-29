@@ -43,16 +43,50 @@ function playGame() {
     }
   }
 
+// this are the new instructiom from the odin projects REVISITING ROCK PAPER SCISSOR
+// creating 3 buttons one for each section 
+const btn1 = document.createElement("Button");
+const btn2 = document.createElement("Button");
+const btn3 = document.createElement("Button");
+btn1.textContent = "Rock";
+btn2.textContent = "Paper";
+btn3.textContent = "Scissors";
+document.body.appendChild(btn1);
+document.body.appendChild(btn2);
+document.body.appendChild(btn3);
+// buttons added above 
+// now Add an event listener to the buttons that call your playRound function with the correct playerSelection every time a button is clicked
+  btn1.addEventListener("click", () => {
+  let roundResult = playRound(rock, getComputerChoice());
+   resultDiv.textContent =`\n ${roundResult} -> You: ${humanScore} | Computer: ${computerScore}`;
+});
+
+btn2.addEventListener("click", () => {
+  let roundResult = playRound(paper, getComputerChoice());
+   resultDiv.textContent =`\n ${roundResult} -> You: ${humanScore} | Computer: ${computerScore}`;
+});
+
+btn3.addEventListener("click", () => {
+  let roundResult = playRound(scissor, getComputerChoice());
+   resultDiv.textContent =`\n ${roundResult} -> You: ${humanScore} | Computer: ${computerScore}`;
+});
+
+// 2.3 
+   const resultDiv = document.createElement("div");
+   document.body.appendChild(resultDiv)
+
+// end
+
   // Loop 5 times, getting fresh inputs and choices on each round
-  for (let i = 0; i < 5; i++) {
-    console.log(`--- Round ${i + 1} ---`);
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-    console.log(playRound(humanSelection, computerSelection));
-  }
+  // for (let i = 0; i < 5; i++) {
+  //   console.log(`--- Round ${i + 1} ---`);
+  //   const humanSelection = getHumanChoice();
+  //   const computerSelection = getComputerChoice();
+  //   console.log(playRound(humanSelection, computerSelection));
+  // }
 
   // Log final scores after all 5 rounds finish
-  console.log(`\nFinal Score -> You: ${humanScore} | Computer: ${computerScore}`);
+  //console.log(`\n ${roundResult} -> You: ${humanScore} | Computer: ${computerScore}`);
 }
 
 // Call the main function to start playing
